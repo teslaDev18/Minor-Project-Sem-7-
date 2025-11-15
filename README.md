@@ -1,8 +1,3 @@
-# ICCV2025-ARL
-
-Here is the official code for "Improving Multimodal Learning via Imbalanced Learning", which is a flexible framework to enhance the optimization process of multimodal learning. Please refer to our [ICCV 2025 paper](https://arxiv.org/pdf/2507.10203) for more details.
-
-
 ## Main Dependencies
 + Ubuntu 20.04
 + CUDA Version: 11.3
@@ -42,50 +37,4 @@ Note that, the relevant path/dir should be changed according your own env.
 you should move the download dataset into the folder *train_test_data*, or make a soft link in this floder.
 
 
-## Key code of ARL
 
-- Modality analysis
-  - determine the weight for ARL (see line 114 in main_arl_variance.py)
-
-- Asymmetric Learning
-
-  - The class of GradScale in backbone.py to modify the backward graident (Line 71 in models/backbone.py)
-
-  - Using GradScale in the backbone (after modality encoder)  to modify the graident (Line 325 and 345 in models/backbone.py)
-
-- Unimodal Regularization
-  - Add unimodal loss to enhance the modality encoder via parameters-shared module. （see **_AUXI in models/fusion_modules.py）
-
-
-## Train 
-
-We provide bash file for a quick start.
-
-For CREMA-D
-
-```bash
-bash cramed_arl.sh
-```
-For AVE 
-
-```bash
-bash ave_arl.sh
-```
-
-For KS 
-
-```bash
-bash ks_arl.sh
-```
-
-
-## Test
-
-```python
-python valid.py
-```
-
-## Contact us
-
-If you have any detailed questions or suggestions, you can email us:
-**shicaiwei@std.uestc.edu.cn**
